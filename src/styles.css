@@ -192,7 +192,7 @@ main::after { content: ''; display: block; height: 28px; margin-top: 72px; backg
 .pkg > .heart { position: absolute; top: 12px; right: 12px; }
 
 /* ---------- Filter chips ---------- */
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 20px; margin: 0 -4px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 20px; margin: 0 -4px; scrollbar-width: thin; scrollbar-color: var(--maroon) transparent; }
 .chips button { background: var(--white); color: var(--ink); border-radius: 999px; padding: 7px 18px; white-space: nowrap; text-transform: capitalize; box-shadow: none; transform: none; }
 .chips button:hover { background: var(--saffron); color: var(--ink); transform: none; box-shadow: none; }
 .chips button[aria-pressed=true] { background: var(--maroon); color: var(--white); }
