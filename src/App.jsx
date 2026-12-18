@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router'
 import { session } from './api'
 import { Toast } from './ui'
@@ -12,6 +12,54 @@ import Profile from './pages/Profile'
 
 const NO_BOTTOM = ['/profile', '/favorites', '/reviews']
 const item = ([to, label, icon]) => <NavLink key={to} to={to} end={to === '/'}><Icon n={icon} />{label}</NavLink>
+const isOn = (path, to) => to === '/' ? path === '/' : path === to || path.startsWith(to + '/')
+
+// Desktop nav
+function TopNav() {
+  const { pathname } = useLocation()
+  const nav = useRef()
+  const [n, setN] = useState(MENU.length), [more, setMore] = useState(false)
+
+  useLayoutEffect(() => {
+    const el = nav.current
+    const fit = () => {
+      const w = [...el.querySelectorAll('.tn-measure a')].map(a => a.offsetWidth)
+      const gap = 2, room = el.clientWidth
+      if (w.reduce((s, x) => s + x, 0) + gap * (w.length - 1) <= room) return setN(w.length)
+      let used = 42 + gap, k = 0
+      while (k < w.length && used + w[k] + gap <= room) { used += w[k] + gap; k++ }
+      setN(k)
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    document.fonts?.ready.then(fit)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => { setMore(false) }, [pathname, n])
+  useEffect(() => {
+    if (!more) return
+    const down = e => { if (!nav.current.querySelector('.tn-more')?.contains(e.target)) setMore(false) }
+    const key = e => e.key === 'Escape' && setMore(false)
+    document.addEventListener('pointerdown', down)
+    addEventListener('keydown', key)
+    return () => { document.removeEventListener('pointerdown', down); removeEventListener('keydown', key) }
+  }, [more])
+
+  const rest = MENU.slice(n)
+  return (
+    <nav className="top-nav" ref={nav}>
+      <div className="tn-items">{MENU.slice(0, n).map(item)}</div>
+      {rest.length > 0 && <div className="tn-more">
+        <button className={'ghost more-btn' + (rest.some(([to]) => isOn(pathname, to)) ? ' active' : '')}
+          aria-label="More menu" aria-haspopup="true" aria-expanded={more} onClick={() => setMore(m => !m)}>+</button>
+        {more && <div className="more-menu" onClick={() => setMore(false)}>{rest.map(item)}</div>}
+      </div>}
+      <div className="tn-measure" aria-hidden="true" inert>{MENU.map(item)}</div>
+    </nav>
+  )
+}
 
 export default function App() {
   const [user, setUser] = useState(() => session.get()?.user)
@@ -37,7 +85,7 @@ export default function App() {
         <header>
           <button className="ghost menu-btn" aria-label="Open menu" onClick={() => setOpen(true)}><Icon n="menu" /></button>
           <b className="brand">Event Decorator</b>
-          <nav className="top-nav">{MENU.map(item)}</nav>
+          <TopNav />
           <button className="ghost top-logout" onClick={logout}>Logout</button>
         </header>
 
