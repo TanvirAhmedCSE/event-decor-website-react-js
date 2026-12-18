@@ -12,9 +12,10 @@ import Profile from './pages/Profile'
 
 const NO_BOTTOM = ['/profile', '/favorites', '/reviews']
 const item = ([to, label, icon]) => <NavLink key={to} to={to} end={to === '/'}><Icon n={icon} />{label}</NavLink>
+const TOP_MAX = 6 // বড় স্ক্রিনেও সর্বোচ্চ এতগুলো মেনু header-এ থাকবে, বাকিগুলো "+"-এ
 const isOn = (path, to) => to === '/' ? path === '/' : path === to || path.startsWith(to + '/')
 
-// Desktop nav
+// Desktop nav: যতগুলো মেনু জায়গায় ধরে ততগুলো দেখায়, বাকিগুলো "+" ড্রপডাউনে যায়
 function TopNav() {
   const { pathname } = useLocation()
   const nav = useRef()
@@ -25,10 +26,10 @@ function TopNav() {
     const fit = () => {
       const w = [...el.querySelectorAll('.tn-measure a')].map(a => a.offsetWidth)
       const gap = 2, room = el.clientWidth
-      if (w.reduce((s, x) => s + x, 0) + gap * (w.length - 1) <= room) return setN(w.length)
+      if (w.reduce((s, x) => s + x, 0) + gap * (w.length - 1) <= room) return setN(Math.min(w.length, TOP_MAX))
       let used = 42 + gap, k = 0
       while (k < w.length && used + w[k] + gap <= room) { used += w[k] + gap; k++ }
-      setN(k)
+      setN(Math.min(k, TOP_MAX))
     }
     fit()
     const ro = new ResizeObserver(fit)
