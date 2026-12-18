@@ -49,7 +49,7 @@ export function Home({ user }) {
     <State q={gallery} empty="No gallery images yet">{d => <Photos items={d.slice(0, 8)} />}</State>
   </>
 }
-function Filters({ options, value, onChange }) {
+export function Filters({ options, value, onChange }) {
   return <div className="chips">{[{ value: '', label: 'All' }, ...options].map(o => <button key={o.value} aria-pressed={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>)}</div>
 }
 export function Packages({ favOnly }) {
