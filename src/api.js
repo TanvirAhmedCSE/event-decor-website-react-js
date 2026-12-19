@@ -1,5 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
 const BASE = 'https://event-decor-backend.onrender.com/api'
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+async function fetchRetry(url, opts, tries = 12) {
+  for (let i = 0; ; i++) {
+    try {
+      const res = await fetch(url, opts)
+      if (![502, 503].includes(res.status) || i >= tries) return res
+    } catch (e) { if (i >= tries) throw e }
+    await sleep(5000)
+  }
+}
+fetch(BASE + '/categories').catch(() => {}) // page load: server wake up
 export const session = {
   get: () => JSON.parse(localStorage.getItem('session') || 'null'),
   set: s => s ? localStorage.setItem('session', JSON.stringify(s)) : localStorage.removeItem('session'),
@@ -7,7 +18,7 @@ export const session = {
 export async function api(path, { method = 'GET', body } = {}) {
   const token = session.get()?.token
   const form = body instanceof FormData
-  const res = await fetch(BASE + path, {
+  const res = await fetchRetry(BASE + path, {
     method,
     headers: { ...(token && { Authorization: `Bearer ${token}` }), ...(body && !form && { 'Content-Type': 'application/json' }) },
     body: form ? body : body && JSON.stringify(body),
