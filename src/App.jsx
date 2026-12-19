@@ -115,6 +115,7 @@ export default function App() {
           <Route path="/profile" element={<Profile user={user} onUser={setUser} onLogout={logout} />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes></main>
+        {pathname !== '/chat' && <div className="garland" />}
 
         {!NO_BOTTOM.includes(pathname) && !(pathname === '/chat' && chatFull) && <nav className="bottom-nav">{BOTTOM.map(item)}</nav>}
       </>}
