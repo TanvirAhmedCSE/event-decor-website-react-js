@@ -150,7 +150,7 @@ header .more-btn.active { background: var(--saffron); }
 .more-menu a.active { background: var(--saffron); border-color: var(--ink); }
 .menu-btn, .drawer, .scrim, .bottom-nav { display: none; }
 
-main { max-width: 1192px; margin: auto; padding: 40px 16px 110px; }
+main { max-width: 1192px; margin: auto; padding: 40px 16px 24px; }
 main::after { content: ''; display: block; height: 28px; margin-top: 72px; background: var(--garland) repeat-x center / 56px 28px; }
 
 /* ---------- Hero ---------- */
@@ -305,6 +305,7 @@ dialog .link { margin-top: 6px; }
   .drawer-logout:hover { background: var(--red); color: var(--white); transform: none; box-shadow: none; }
 
   .bottom-nav { display: flex; position: fixed; inset: auto 0 0; z-index: 3; gap: 2px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); background: var(--white); border-top: 2px solid var(--ink); }
+  main { padding-bottom: 100px; }
   .bottom-nav a { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border: 2px solid transparent; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; }
   .bottom-nav a.active { background: var(--saffron); border-color: var(--ink); }
 }
