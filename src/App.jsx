@@ -102,7 +102,7 @@ export default function App() {
           <button className="drawer-logout" onClick={logout}><Icon n="logout" />Logout</button>
         </aside>
 
-        <main><Routes>
+        <main className={pathname === '/chat' ? 'chat-page' + (chatFull ? ' full' : '') : undefined}><Routes>
           <Route path="/" element={<Home user={user} />} />
           <Route path="/packages" element={<Packages />} />
           <Route path="/favorites" element={<Packages key="fav" favOnly />} />

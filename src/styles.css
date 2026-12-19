@@ -369,3 +369,14 @@ select:focus { outline: 0; border-color: var(--maroon); box-shadow: 3px 3px 0 va
   .chat-full { display: inline-flex; }
   .chat.full { height: calc(100dvh - 130px); }
 }
+
+/* Chat page: no garland, fits screen, narrower on desktop */
+#root:has(.chat-page) { display: flex; flex-direction: column; height: 100dvh; }
+#root:has(.chat-page) > header { flex: none; }
+.chat-page { flex: 1; min-height: 0; width: 100%; max-width: 760px; display: flex; flex-direction: column; padding: 36px 16px 16px; }
+.chat-page::after { display: none; }
+.chat-page .chat, .chat-page .chat.full { flex: 1; min-height: 0; height: auto; }
+@media (max-width: 1024px) {
+  .chat-page { max-width: none; padding-bottom: 92px; }
+  .chat-page.full { padding-bottom: 12px; }
+}
