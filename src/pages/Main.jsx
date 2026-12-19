@@ -25,10 +25,10 @@ const Card = ({ p, fav }) => (
     {fav && <Heart id={p.id} fav={fav} />}
   </article>
 )
-function Photos({ items }) {
+function Photos({ items, detail }) {
   const [open, setOpen] = useState()
   return <>
-    <div className="photos">{items.map(g => <button key={g.imageUrl} onClick={() => setOpen(g)}><img src={g.imageUrl} alt={g.caption || 'Decoration'} loading="lazy" /></button>)}</div>
+    <div className={'photos' + (detail ? ' n' + Math.min(items.length, 6) : '')}>{items.map(g => <button key={g.imageUrl} onClick={() => setOpen(g)}><img src={g.imageUrl} alt={g.caption || 'Decoration'} loading="lazy" /></button>)}</div>
     {open && <button className="viewer" onClick={() => setOpen(null)} aria-label="Close"><img src={open.imageUrl} alt={open.caption || ''} /></button>}
   </>
 }
@@ -80,7 +80,7 @@ export function Detail() {
     const p = d.find(x => String(x.id) === id)
     if (!p) return <p className="note">Package not found</p>
     return <div className="detail">
-      <Photos items={p.images || []} />
+      <Photos items={p.images || []} detail />
       <div><h1>{p.title} <Heart id={p.id} fav={fav} /></h1><b className="price">৳{p.price}</b><p>{p.category}</p><p>{p.description}</p>
         <ul>{p.features?.map(x => <li key={x}>{x}</li>)}</ul>
         <button onClick={() => dialog.current.showModal()}>Book this package</button></div>
